@@ -51,7 +51,7 @@ class e2eSpec
       HomePage.verifyPageTitle(HomePage.pageTitle)
     }
   }
-  /*
+
   Scenario(
     "Agent can request an authorisation",
     e2eJourney
@@ -68,7 +68,7 @@ class e2eSpec
       RequestAuthorisationPage.pageTitle
     )
   }
-
+  /*
   Scenario(
     "Agent can view unsubmitted requests",
     e2eJourney
