@@ -27,6 +27,6 @@ object RequestAuthorisationPage extends BasePage {
     "http://localhost:20110/online-agent-authorisations-frontend/agent-authorisation/request-authorisation"
 
   override def pageTitle: String =
-    "TBC"
+    "Request authorisation to act for a client - Online Agent Authorisation - GOV.UK"
 
 }
