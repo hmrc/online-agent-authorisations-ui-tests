@@ -16,6 +16,7 @@
 
 package uk.gov.hmrc.ui.pages
 
+import org.openqa.selenium.By
 import uk.gov.hmrc.ui.pages.BasePage
 
 object RequestAuthorisationPage extends BasePage {
@@ -29,4 +30,9 @@ object RequestAuthorisationPage extends BasePage {
   override def pageTitle: String =
     "Request authorisation to act for a client - Online Agent Authorisation - GOV.UK"
 
+  val continueButton: By =
+    By.id("continue")
+
+  def clickLink(link: By): Unit =
+    driver.findElement(link).click()
 }

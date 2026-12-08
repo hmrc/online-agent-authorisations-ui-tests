@@ -63,9 +63,17 @@ class e2eSpec
     When("the user selects Request an authorisation")
     HomePage.clickLink(HomePage.requestAuthorisation)
 
-    Then("the Request an authorisation page is shown")
-    RequestAuthorisationPage.verifyPageTitle(
-      RequestAuthorisationPage.pageTitle
+    And("the Request an authorisation page is shown and I click continue")
+    {
+      RequestAuthorisationPage.verifyPageTitle(
+        RequestAuthorisationPage.pageTitle
+      )
+      RequestAuthorisationPage.clickLink(RequestAuthorisationPage.continueButton)
+    }
+
+    Then("the Select Service page is shown")
+    SelectServicePage.verifyPageTitle(
+      SelectServicePage.pageTitle
     )
   }
   /*
