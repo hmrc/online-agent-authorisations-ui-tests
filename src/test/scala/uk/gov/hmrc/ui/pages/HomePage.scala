@@ -77,6 +77,8 @@ object HomePage extends BasePage {
   val toolsAndCalculators: By =
     By.id("tools-and-calculators")
 
+  // Support Functions
+
   def clickLink(link: By): Unit =
     driver.findElement(link).click()
 }
