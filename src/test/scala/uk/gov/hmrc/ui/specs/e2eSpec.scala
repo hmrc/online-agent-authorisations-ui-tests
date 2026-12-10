@@ -87,10 +87,15 @@ class e2eSpec
     ClientNationalInsuranceNumberPage.enterNINumber("QQ 12 34 56 C")
     ClientNationalInsuranceNumberPage.btnContinue()
 
-    And("the does your client live aborad page is shown and does then click continue")
+    And("the does your client live aborad page is shown and does not then click continue")
     DoesClientLiveAbroadPage.verifyPageTitle(DoesClientLiveAbroadPage.pageTitle)
-    DoesClientLiveAbroadPage.clientLivesAbroad()
+    DoesClientLiveAbroadPage.clientDoesNotLiveAbroad()
     DoesClientLiveAbroadPage.btnContinue()
+
+    And("the what is your client's postcode page is shown and known then click continue")
+    ClientsPostcodePage.verifyPageTitle(ClientsPostcodePage.pageTitle)
+    ClientsPostcodePage.addClientPostcode("AB12 1GB")
+    ClientsPostcodePage.btnContinue()
 
     And("the add your own reference page is shown and required then click continue")
     AddOwnReferenceToClientPage.verifyPageTitle(AddOwnReferenceToClientPage.pageTitle)
@@ -101,6 +106,13 @@ class e2eSpec
     YourClientReferencePage.verifyPageTitle(YourClientReferencePage.pageTitle)
     YourClientReferencePage.addReference("1234567890")
     YourClientReferencePage.btnContinue()
+
+    And("the check your answers page is shown and click Add Request")
+    CheckYourAnswersPage.verifyPageTitle(CheckYourAnswersPage.pageTitle)
+    CheckYourAnswersPage.btnAddRequest()
+
+    Then("the successfully unsubmitted request page is shown")
+    UnsubmittedRequestsPage.verifyPageTitle(UnsubmittedRequestsPage.pageTitle)
   }
   /*
   Scenario(
