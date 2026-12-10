@@ -16,6 +16,7 @@
 
 package uk.gov.hmrc.ui.pages
 
+import org.openqa.selenium.By
 import uk.gov.hmrc.ui.pages.BasePage
 
 object SelectServicePage extends BasePage {
@@ -29,4 +30,9 @@ object SelectServicePage extends BasePage {
   override def pageTitle: String =
     "Which service do you want your client to authorise you for? - Online Agent Authorisation - GOV.UK"
 
+  def selectSelfAssessment(): Unit =
+    radioButton("input[name='value'][value='SA']")
+
+  def btnContinue(): Unit =
+    click(By.cssSelector("button.govuk-button[type='submit']"))
 }

@@ -30,9 +30,6 @@ object RequestAuthorisationPage extends BasePage {
   override def pageTitle: String =
     "Request authorisation to act for a client - Online Agent Authorisation - GOV.UK"
 
-  val continueButton: By =
-    By.id("continue")
-
-  def clickLink(link: By): Unit =
-    driver.findElement(link).click()
+  def btnContinue(): Unit =
+    click(By.cssSelector("button.govuk-button[type='submit']"))
 }

@@ -21,12 +21,12 @@ import uk.gov.hmrc.ui.pages.BasePage
 object UnsubmittedRequestsPage extends BasePage {
 
   override def pageUrl: String =
-    "http://localhost:20110/online-agent-authorisations-frontend/agent-authorisation/unsubmitted-requests"
+    "http://localhost:20110/online-agent-authorisations-frontend/agent-authorisation/request-authorisation/request-added"
 
   def pageUrlNoVendor: String =
-    "http://localhost:20110/online-agent-authorisations-frontend/agent-authorisation/unsubmitted-requests"
+    "http://localhost:20110/online-agent-authorisations-frontend/agent-authorisation/request-authorisation/request-added"
 
   override def pageTitle: String =
-    "TBC"
+    "Request added - Online Agent Authorisation - GOV.UK"
 
 }

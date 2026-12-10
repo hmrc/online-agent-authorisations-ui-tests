@@ -36,7 +36,7 @@ class e2eSpec
     with BeforeAndAfterEach
     with Browser
     with ScreenshotOnFailure {
-
+  /*
   Feature("OAA End to End Journeys") {
 
     Scenario(
@@ -51,9 +51,9 @@ class e2eSpec
       HomePage.verifyPageTitle(HomePage.pageTitle)
     }
   }
-
+   */
   Scenario(
-    "Agent can request an authorisation",
+    "Agent can request an authorisation for SA",
     e2eJourney
   ) {
 
@@ -64,17 +64,55 @@ class e2eSpec
     HomePage.clickLink(HomePage.requestAuthorisation)
 
     And("the Request an authorisation page is shown and I click continue")
-    {
-      RequestAuthorisationPage.verifyPageTitle(
-        RequestAuthorisationPage.pageTitle
-      )
-      RequestAuthorisationPage.clickLink(RequestAuthorisationPage.continueButton)
-    }
+    RequestAuthorisationPage.verifyPageTitle(RequestAuthorisationPage.pageTitle)
+    RequestAuthorisationPage.btnContinue()
 
-    Then("the Select Service page is shown")
-    SelectServicePage.verifyPageTitle(
-      SelectServicePage.pageTitle
-    )
+    And("the Select Service page is shown and select SA and I click continue")
+    SelectServicePage.verifyPageTitle(SelectServicePage.pageTitle)
+    SelectServicePage.selectSelfAssessment()
+    SelectServicePage.btnContinue()
+
+    And("the Client's UTR page is shown and I enter the Client's UTR and click continue")
+    UniqueTaxPayerReferencePage.verifyPageTitle(UniqueTaxPayerReferencePage.pageTitle)
+    UniqueTaxPayerReferencePage.enterUTR("1234567890")
+    UniqueTaxPayerReferencePage.btnContinue()
+
+    And("the do you know your client's NI number page is shown and the NI is known and then click continue")
+    IsNIKnownPage.verifyPageTitle(IsNIKnownPage.pageTitle)
+    IsNIKnownPage.utrIsKnown()
+    IsNIKnownPage.btnContinue()
+
+    And("the enter your clients NI number page is shown and entered then click continue")
+    ClientNationalInsuranceNumberPage.verifyPageTitle(ClientNationalInsuranceNumberPage.pageTitle)
+    ClientNationalInsuranceNumberPage.enterNINumber("QQ 12 34 56 C")
+    ClientNationalInsuranceNumberPage.btnContinue()
+
+    And("the does your client live aborad page is shown and does not then click continue")
+    DoesClientLiveAbroadPage.verifyPageTitle(DoesClientLiveAbroadPage.pageTitle)
+    DoesClientLiveAbroadPage.clientDoesNotLiveAbroad()
+    DoesClientLiveAbroadPage.btnContinue()
+
+    And("the what is your client's postcode page is shown and known then click continue")
+    ClientsPostcodePage.verifyPageTitle(ClientsPostcodePage.pageTitle)
+    ClientsPostcodePage.addClientPostcode("AB12 1GB")
+    ClientsPostcodePage.btnContinue()
+
+    And("the add your own reference page is shown and required then click continue")
+    AddOwnReferenceToClientPage.verifyPageTitle(AddOwnReferenceToClientPage.pageTitle)
+    AddOwnReferenceToClientPage.addOwnReference()
+    AddOwnReferenceToClientPage.btnContinue()
+
+    And("the add your own reference page is shown and inputted then click continue")
+    YourClientReferencePage.verifyPageTitle(YourClientReferencePage.pageTitle)
+    YourClientReferencePage.addReference("1234567890")
+    YourClientReferencePage.btnContinue()
+
+    And("the check your answers page is shown and click Add Request")
+    CheckYourAnswersPage.verifyPageTitle(CheckYourAnswersPage.pageTitle)
+    CheckYourAnswersPage.btnAddRequest()
+
+    Then("the successfully unsubmitted request page is shown")
+    UnsubmittedRequestsPage.verifyPageTitle(UnsubmittedRequestsPage.pageTitle)
   }
   /*
   Scenario(
