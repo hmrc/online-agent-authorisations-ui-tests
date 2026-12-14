@@ -14,28 +14,28 @@
  * limitations under the License.
  */
 
-package uk.gov.hmrc.ui.pages
+package uk.gov.hmrc.ui.pages.SA
 
 import org.openqa.selenium.By
 import uk.gov.hmrc.ui.pages.BasePage
-import uk.gov.hmrc.ui.pages.RequestAuthorisationPage.click
+import uk.gov.hmrc.ui.pages.OAA.RequestAuthorisationPage.click
 
-object AddOwnReferenceToClientPage extends BasePage {
+object DoesClientLiveAbroadPage extends BasePage {
 
   override def pageUrl: String =
-    "http://localhost:20110/online-agent-authorisations-frontend/agent-authorisation/request-authorisation/self-assessment/add-your-reference"
+    "http://localhost:20110/online-agent-authorisations-frontend/agent-authorisation/request-authorisation/self-assessment/live-abroad"
 
   def pageUrlNoVendor: String =
-    "http://localhost:20110/online-agent-authorisations-frontend/agent-authorisation/request-authorisation/self-assessment/add-your-reference"
+    "http://localhost:20110/online-agent-authorisations-frontend/agent-authorisation/request-authorisation/self-assessment/live-abroad"
 
   override def pageTitle: String =
-    "Do you want to add your own reference for this client? - Online Agent Authorisation - GOV.UK"
+    "Does your client live abroad? - Online Agent Authorisation - GOV.UK"
 
-  def addOwnReference(): Unit =
-    radioButton("input[name='value'][value='true'")
+  def clientLivesAbroad(): Unit =
+    radioButton("input[name='value'][value='true']")
 
-  def doNotAddOwnReference(): Unit =
-    radioButton("input[name='value'][value='false'")
+  def clientDoesNotLiveAbroad(): Unit =
+    radioButton("input[name='value'][value='false']")
 
   def btnContinue(): Unit =
     click(By.cssSelector("button.govuk-button[type='submit']"))

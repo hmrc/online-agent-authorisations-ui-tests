@@ -14,19 +14,17 @@
  * limitations under the License.
  */
 
-package uk.gov.hmrc.ui.pages
+package uk.gov.hmrc.ui.pages.OAA
 
 import uk.gov.hmrc.ui.pages.BasePage
 
-object UnsubmittedRequestsPage extends BasePage {
+object ManageTeamAccessPage extends BasePage {
 
-  override def pageUrl: String =
-    "http://localhost:20110/online-agent-authorisations-frontend/agent-authorisation/request-authorisation/request-added"
+  override def pageUrl: String = "http://localhost:20110/online-agent-authorisations-frontend/agent-authorisation/TBC"
 
-  def pageUrlNoVendor: String =
-    "http://localhost:20110/online-agent-authorisations-frontend/agent-authorisation/request-authorisation/request-added"
+  def pageUrlNoVendor: String = "http://localhost:20110/online-agent-authorisations-frontend/agent-authorisation/TBC"
 
   override def pageTitle: String =
-    "Request added - Online Agent Authorisation - GOV.UK"
+    "TBC"
 
 }

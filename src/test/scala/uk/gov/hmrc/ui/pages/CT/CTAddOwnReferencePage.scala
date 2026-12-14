@@ -14,25 +14,26 @@
  * limitations under the License.
  */
 
-package uk.gov.hmrc.ui.pages
+package uk.gov.hmrc.ui.pages.CT
 
 import org.openqa.selenium.By
 import uk.gov.hmrc.ui.pages.BasePage
-import uk.gov.hmrc.ui.pages.RequestAuthorisationPage.click
 
-object ClientNationalInsuranceNumberPage extends BasePage {
+object CTAddOwnReferencePage extends BasePage {
 
   override def pageUrl: String =
-    "http://localhost:20110/online-agent-authorisations-frontend/agent-authorisation/request-authorisation/self-assessment/national-insurance-number"
+    "http://localhost:20110/online-agent-authorisations-frontend/agent-authorisation/request-authorisation/corporation-tax/add-your-reference"
 
-  def pageUrlNoVendor: String =
-    "http://localhost:20110/online-agent-authorisations-frontend/agent-authorisation/request-authorisation/self-assessment/national-insurance-number"
+  def pageUrlNoVendor: String = pageUrl
 
   override def pageTitle: String =
-    "What is your client’s National Insurance number? - Online Agent Authorisation - GOV.UK"
+    "Do you want to add your own reference for this client? - Online Agent Authorisation - GOV.UK"
 
-  def enterNINumber(ni: String): Unit =
-    input(By.id("value"), ni)
+  def addOwnReference(): Unit =
+    radioButton("input[name='value'][value='true']")
+
+  def doNotAddOwnReference(): Unit =
+    radioButton("input[name='value'][value='false']")
 
   def btnContinue(): Unit =
     click(By.cssSelector("button.govuk-button[type='submit']"))

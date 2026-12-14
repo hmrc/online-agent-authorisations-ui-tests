@@ -14,21 +14,25 @@
  * limitations under the License.
  */
 
-package uk.gov.hmrc.ui.pages
+package uk.gov.hmrc.ui.pages.SA
 
 import org.openqa.selenium.By
 import uk.gov.hmrc.ui.pages.BasePage
+import uk.gov.hmrc.ui.pages.OAA.RequestAuthorisationPage.click
 
-object RequestAuthorisationPage extends BasePage {
+object ClientNationalInsuranceNumberPage extends BasePage {
 
   override def pageUrl: String =
-    "http://localhost:20110/online-agent-authorisations-frontend/agent-authorisation/request-authorisation"
+    "http://localhost:20110/online-agent-authorisations-frontend/agent-authorisation/request-authorisation/self-assessment/national-insurance-number"
 
   def pageUrlNoVendor: String =
-    "http://localhost:20110/online-agent-authorisations-frontend/agent-authorisation/request-authorisation"
+    "http://localhost:20110/online-agent-authorisations-frontend/agent-authorisation/request-authorisation/self-assessment/national-insurance-number"
 
   override def pageTitle: String =
-    "Request authorisation to act for a client - Online Agent Authorisation - GOV.UK"
+    "What is your client’s National Insurance number? - Online Agent Authorisation - GOV.UK"
+
+  def enterNINumber(ni: String): Unit =
+    input(By.id("value"), ni)
 
   def btnContinue(): Unit =
     click(By.cssSelector("button.govuk-button[type='submit']"))

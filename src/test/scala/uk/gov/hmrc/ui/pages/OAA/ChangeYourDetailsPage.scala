@@ -14,17 +14,17 @@
  * limitations under the License.
  */
 
-package uk.gov.hmrc.ui.pages
+package uk.gov.hmrc.ui.pages.OAA
 
 import uk.gov.hmrc.ui.pages.BasePage
 
-object PendingRequestsPage extends BasePage {
+object ChangeYourDetailsPage extends BasePage {
 
   override def pageUrl: String =
-    "http://localhost:20110/online-agent-authorisations-frontend/agent-authorisation/pending-requests"
+    "http://localhost:20110/online-agent-authorisations-frontend/agent-authorisation/change-details"
 
   def pageUrlNoVendor: String =
-    "http://localhost:20110/online-agent-authorisations-frontend/agent-authorisation/pending-requests"
+    "http://localhost:20110/online-agent-authorisations-frontend/agent-authorisation/change-details"
 
   override def pageTitle: String =
     "TBC"

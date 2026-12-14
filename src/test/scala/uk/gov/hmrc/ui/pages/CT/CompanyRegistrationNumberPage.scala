@@ -14,28 +14,23 @@
  * limitations under the License.
  */
 
-package uk.gov.hmrc.ui.pages
+package uk.gov.hmrc.ui.pages.CT
 
 import org.openqa.selenium.By
 import uk.gov.hmrc.ui.pages.BasePage
-import uk.gov.hmrc.ui.pages.RequestAuthorisationPage.click
 
-object DoesClientLiveAbroadPage extends BasePage {
+object CompanyRegistrationNumberPage extends BasePage {
 
   override def pageUrl: String =
-    "http://localhost:20110/online-agent-authorisations-frontend/agent-authorisation/request-authorisation/self-assessment/live-abroad"
+    "http://localhost:20110/online-agent-authorisations-frontend/agent-authorisation/request-authorisation/corporation-tax/company-registration-number"
 
-  def pageUrlNoVendor: String =
-    "http://localhost:20110/online-agent-authorisations-frontend/agent-authorisation/request-authorisation/self-assessment/live-abroad"
+  def pageUrlNoVendor: String = pageUrl
 
   override def pageTitle: String =
-    "Does your client live abroad? - Online Agent Authorisation - GOV.UK"
+    "What is the Company Registration Number? - Online Agent Authorisation - GOV.UK"
 
-  def clientLivesAbroad(): Unit =
-    radioButton("input[name='value'][value='true']")
-
-  def clientDoesNotLiveAbroad(): Unit =
-    radioButton("input[name='value'][value='false']")
+  def enterCRN(crn: String): Unit =
+    input(By.id("value"), crn)
 
   def btnContinue(): Unit =
     click(By.cssSelector("button.govuk-button[type='submit']"))

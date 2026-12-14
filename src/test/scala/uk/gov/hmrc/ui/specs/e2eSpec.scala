@@ -20,12 +20,17 @@ import org.openqa.selenium.By
 import org.scalatest.featurespec.AnyFeatureSpec
 import org.scalatest.verbs.ShouldVerb
 import org.scalatest.{BeforeAndAfterAll, BeforeAndAfterEach, GivenWhenThen}
+import uk.gov.hmrc.ui.util.AgentService.SA
+import uk.gov.hmrc.ui.util.AgentService.CT
+import uk.gov.hmrc.ui.pages.CT._
 import uk.gov.hmrc.selenium.webdriver.{Browser, ScreenshotOnFailure}
 import uk.gov.hmrc.ui.pages.*
 import uk.gov.hmrc.ui.util.Users.LoginTypes.HASDIRECT
 import uk.gov.hmrc.ui.util.Users.UserTypes.Agent
 import uk.gov.hmrc.ui.tags.*
 import uk.gov.hmrc.selenium.webdriver.Driver.instance
+import uk.gov.hmrc.ui.pages.OAA._
+import uk.gov.hmrc.ui.pages.SA._
 
 class e2eSpec
     extends AnyFeatureSpec
@@ -37,13 +42,11 @@ class e2eSpec
     with Browser
     with ScreenshotOnFailure {
   /*
-  Feature("OAA End to End Journeys") {
-
+  Feature("OAA End-to-End Journeys") {
     Scenario(
       "Agent can access the authorise a client page",
       e2eJourney
     ) {
-
       Given("the user is logged in through the AuthWizard page")
       AuthWizard.login(HASDIRECT, Agent)
 
@@ -56,9 +59,8 @@ class e2eSpec
     "Agent can request an authorisation for SA",
     e2eJourney
   ) {
-
     Given("the user is logged in through the AuthWizard page")
-    AuthWizard.login(HASDIRECT, Agent)
+    AuthWizard.login(HASDIRECT, Agent, SA)
 
     When("the user selects Request an authorisation")
     HomePage.clickLink(HomePage.requestAuthorisation)
@@ -66,11 +68,6 @@ class e2eSpec
     And("the Request an authorisation page is shown and I click continue")
     RequestAuthorisationPage.verifyPageTitle(RequestAuthorisationPage.pageTitle)
     RequestAuthorisationPage.btnContinue()
-
-    And("the Select Service page is shown and select SA and I click continue")
-    SelectServicePage.verifyPageTitle(SelectServicePage.pageTitle)
-    SelectServicePage.selectSelfAssessment()
-    SelectServicePage.btnContinue()
 
     And("the Client's UTR page is shown and I enter the Client's UTR and click continue")
     UniqueTaxPayerReferencePage.verifyPageTitle(UniqueTaxPayerReferencePage.pageTitle)
@@ -114,6 +111,105 @@ class e2eSpec
     Then("the successfully unsubmitted request page is shown")
     UnsubmittedRequestsPage.verifyPageTitle(UnsubmittedRequestsPage.pageTitle)
   }
+
+  Scenario(
+    "Agent can request an authorisation for CT using CRN",
+    e2eJourney
+  ) {
+
+    Given("the user is logged in through the AuthWizard page")
+    AuthWizard.login(HASDIRECT, Agent, CT)
+
+    When("the Home Page is shown")
+    HomePage.verifyPageTitle(HomePage.pageTitle)
+    HomePage.clickLink(HomePage.requestAuthorisation)
+
+    And("the Request an authorisation page is shown and I click continue")
+    RequestAuthorisationPage.verifyPageTitle(RequestAuthorisationPage.pageTitle)
+    RequestAuthorisationPage.btnContinue()
+
+    And("the Corporation Tax reference page is shown and I enter the CT reference")
+    CorporationTaxReferencePage.verifyPageTitle(CorporationTaxReferencePage.pageTitle)
+    CorporationTaxReferencePage.enterCTReference("1234567890")
+    CorporationTaxReferencePage.btnContinue()
+
+    And("the company details page is shown and I select CRN")
+    CompanyDetailsPage.verifyPageTitle(CompanyDetailsPage.pageTitle)
+    CompanyDetailsPage.selectCRN()
+    CompanyDetailsPage.btnContinue()
+
+    And("the Company Registration Number page is shown and I enter the CRN")
+    CompanyRegistrationNumberPage.verifyPageTitle(CompanyRegistrationNumberPage.pageTitle)
+    CompanyRegistrationNumberPage.enterCRN("SC123456")
+    CompanyRegistrationNumberPage.btnContinue()
+
+    And("the add your own reference page is shown and required then click continue")
+    CTAddOwnReferencePage.verifyPageTitle(CTAddOwnReferencePage.pageTitle)
+    CTAddOwnReferencePage.addOwnReference()
+    CTAddOwnReferencePage.btnContinue()
+
+    And("the your reference page is shown and I enter the reference")
+    CTYourReferencePage.verifyPageTitle(CTYourReferencePage.pageTitle)
+    CTYourReferencePage.addReference("1234567890")
+    CTYourReferencePage.btnContinue()
+
+    And("the check your answers page is shown and click Add Request")
+    CTCheckYourAnswersPage.verifyPageTitle(CTCheckYourAnswersPage.pageTitle)
+    CTCheckYourAnswersPage.btnAddRequest()
+
+    Then("the successfully unsubmitted request page is shown")
+    UnsubmittedRequestsPage.verifyPageTitle(UnsubmittedRequestsPage.pageTitle)
+  }
+
+  Scenario(
+    "Agent can request an authorisation for CT using Postcode",
+    e2eJourney
+  ) {
+
+    Given("the user is logged in through the AuthWizard page")
+    AuthWizard.login(HASDIRECT, Agent, CT)
+
+    When("the Home Page is shown")
+    HomePage.verifyPageTitle(HomePage.pageTitle)
+    HomePage.clickLink(HomePage.requestAuthorisation)
+
+    And("the Request an authorisation page is shown and I click continue")
+    RequestAuthorisationPage.verifyPageTitle(RequestAuthorisationPage.pageTitle)
+    RequestAuthorisationPage.btnContinue()
+
+    And("the Corporation Tax reference page is shown and I enter the CT reference")
+    CorporationTaxReferencePage.verifyPageTitle(CorporationTaxReferencePage.pageTitle)
+    CorporationTaxReferencePage.enterCTReference("1234567890")
+    CorporationTaxReferencePage.btnContinue()
+
+    And("the company details page is shown and I select Postcode")
+    CompanyDetailsPage.verifyPageTitle(CompanyDetailsPage.pageTitle)
+    CompanyDetailsPage.selectPostcode()
+    CompanyDetailsPage.btnContinue()
+
+    And("the registered office postcode page is shown and I enter the postcode")
+    RegisteredOfficePostcodePage.verifyPageTitle(RegisteredOfficePostcodePage.pageTitle)
+    RegisteredOfficePostcodePage.enterPostcode("AB12 1GB")
+    RegisteredOfficePostcodePage.btnContinue()
+
+    And("the add your own reference page is shown and required then click continue")
+    CTAddOwnReferencePage.verifyPageTitle(CTAddOwnReferencePage.pageTitle)
+    CTAddOwnReferencePage.addOwnReference()
+    CTAddOwnReferencePage.btnContinue()
+
+    And("the your reference page is shown and I enter the reference")
+    CTYourReferencePage.verifyPageTitle(CTYourReferencePage.pageTitle)
+    CTYourReferencePage.addReference("1234567890")
+    CTYourReferencePage.btnContinue()
+
+    And("the check your answers page is shown and click Add Request")
+    CTCheckYourAnswersPage.verifyPageTitle(CTCheckYourAnswersPage.pageTitle)
+    CTCheckYourAnswersPage.btnAddRequest()
+
+    Then("the successfully unsubmitted request page is shown")
+    UnsubmittedRequestsPage.verifyPageTitle(UnsubmittedRequestsPage.pageTitle)
+  }
+
   /*
   Scenario(
     "Agent can view unsubmitted requests",

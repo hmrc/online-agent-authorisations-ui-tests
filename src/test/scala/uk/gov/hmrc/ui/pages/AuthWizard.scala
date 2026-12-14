@@ -18,10 +18,13 @@ package uk.gov.hmrc.ui.pages
 
 import org.openqa.selenium.By
 import uk.gov.hmrc.ui.pages.AuthWizard.{click, sendKeys}
+import uk.gov.hmrc.ui.util
+import uk.gov.hmrc.ui.util.AgentService
 import uk.gov.hmrc.ui.util.Env
 import uk.gov.hmrc.ui.util.Users.LoginTypes.HASDIRECT
 import uk.gov.hmrc.ui.util.Users.UserTypes.Organisation
 import uk.gov.hmrc.ui.util.Users.{LoginTypes, UserTypes}
+
 import scala.annotation.unused
 
 object AuthWizard extends BasePage {
@@ -66,28 +69,29 @@ object AuthWizard extends BasePage {
     ) s"http://localhost:20110/online-agent-authorisations-frontend/agent-authorisation"
     else s"/online-agent-authorisations-frontend/agent-authorisation"
 
-  def fillInputs(): this.type = {
-    driver.findElement(affinityGroup).sendKeys("Agent")
-    driver.findElement(enrolmentKey).sendKeys("IR-SA-AGENT")
-    driver.findElement(enrolmentId).sendKeys("IRAgentReference")
-    driver.findElement(enrolmentValue).sendKeys("SA0001")
-    driver.findElement(enrolmentKey2).sendKeys("IR-CT-AGENT")
-    driver.findElement(enrolmentId2).sendKeys("IRAgentReference")
-    driver.findElement(enrolmentValue2).sendKeys("CT0001")
-    driver.findElement(enrolmentKey3).sendKeys("IR-PAYE-AGENT")
-    driver.findElement(enrolmentId3).sendKeys("IRAgentReference")
-    driver.findElement(enrolmentValue3).sendKeys("PAYE0001")
-    driver.findElement(enrolmentKey4).sendKeys("HMCE-VAT-AGNT")
-    driver.findElement(enrolmentId4).sendKeys("IRAgentReference")
-    driver.findElement(enrolmentValue4).sendKeys("VAT0001")
-    this
+  private def fillInputs(service: AgentService): Unit = {
+    val (key, value) = AgentService.enrolmentsFor(service)
+
+    populateField(affinityGroup, "Agent")
+    populateField(enrolmentKey, key)
+    populateField(enrolmentId, "IRAgentReference")
+    populateField(enrolmentValue, value)
   }
 
-  def login(@unused loginType: LoginTypes, @unused userType: UserTypes): Unit = {
+  def login(
+    loginType: LoginTypes,
+    userType: UserTypes,
+    service: AgentService
+  ): Unit = {
     AuthWizard.navigateToPage(url)
-    sendKeys(redirectUrl, buildRedirectUrl(HASDIRECT, Organisation))
-    fillInputs()
+    sendKeys(
+      redirectUrl,
+      buildRedirectUrl(loginType, userType)
+    )
+    fillInputs(service)
     click(btnSubmit)
   }
 
+  private def populateField(locator: By, value: String): Unit =
+    driver.findElement(locator).sendKeys(value)
 }

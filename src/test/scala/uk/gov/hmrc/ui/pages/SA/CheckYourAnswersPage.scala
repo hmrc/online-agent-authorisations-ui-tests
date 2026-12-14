@@ -14,26 +14,22 @@
  * limitations under the License.
  */
 
-package uk.gov.hmrc.ui.pages
+package uk.gov.hmrc.ui.pages.SA
 
 import org.openqa.selenium.By
 import uk.gov.hmrc.ui.pages.BasePage
-import uk.gov.hmrc.ui.pages.RequestAuthorisationPage.click
 
-object YourClientReferencePage extends BasePage {
+object CheckYourAnswersPage extends BasePage {
 
   override def pageUrl: String =
-    "http://localhost:20110/online-agent-authorisations-frontend/agent-authorisation/request-authorisation/self-assessment/your-reference"
+    "http://localhost:20110/online-agent-authorisations-frontend/agent-authorisation/request-authorisation/self-assessment/check-your-answers"
 
   def pageUrlNoVendor: String =
-    "http://localhost:20110/online-agent-authorisations-frontend/agent-authorisation/request-authorisation/self-assessment/your-reference"
+    "http://localhost:20110/online-agent-authorisations-frontend/agent-authorisation/request-authorisation/self-assessment/check-your-answers"
 
   override def pageTitle: String =
-    "What is your reference for this client? - Online Agent Authorisation - GOV.UK"
+    "Check your answers before adding the request - Online Agent Authorisation - GOV.UK"
 
-  def addReference(reference: String): Unit =
-    input(By.id("value"), reference)
-
-  def btnContinue(): Unit =
+  def btnAddRequest(): Unit =
     click(By.cssSelector("button.govuk-button[type='submit']"))
 }

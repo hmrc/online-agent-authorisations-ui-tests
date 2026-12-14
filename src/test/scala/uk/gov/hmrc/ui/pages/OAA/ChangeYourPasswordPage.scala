@@ -14,25 +14,19 @@
  * limitations under the License.
  */
 
-package uk.gov.hmrc.ui.pages
+package uk.gov.hmrc.ui.pages.OAA
 
-import org.openqa.selenium.By
 import uk.gov.hmrc.ui.pages.BasePage
 
-object ClientsPostcodePage extends BasePage {
+object ChangeYourPasswordPage extends BasePage {
 
   override def pageUrl: String =
-    "http://localhost:20110/online-agent-authorisations-frontend/agent-authorisation/request-authorisation/self-assessment/postcode"
+    "http://localhost:20110/online-agent-authorisations-frontend/agent-authorisation/change-password"
 
   def pageUrlNoVendor: String =
-    "http://localhost:20110/online-agent-authorisations-frontend/agent-authorisation/request-authorisation/self-assessment/postcode"
+    "http://localhost:20110/online-agent-authorisations-frontend/agent-authorisation/change-password"
 
   override def pageTitle: String =
-    "What is your client’s postcode? - Online Agent Authorisation - GOV.UK"
+    "TBC"
 
-  def addClientPostcode(pc: String): Unit =
-    input(By.id("value"), pc)
-
-  def btnContinue(): Unit =
-    click(By.cssSelector("button.govuk-button[type='submit']"))
 }
