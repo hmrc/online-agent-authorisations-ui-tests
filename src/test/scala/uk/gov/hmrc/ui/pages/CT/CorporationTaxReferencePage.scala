@@ -14,22 +14,24 @@
  * limitations under the License.
  */
 
-package uk.gov.hmrc.ui.pages
+package uk.gov.hmrc.ui.pages.CT
 
 import org.openqa.selenium.By
 import uk.gov.hmrc.ui.pages.BasePage
 
-object CheckYourAnswersPage extends BasePage {
+object CorporationTaxReferencePage extends BasePage {
 
   override def pageUrl: String =
-    "http://localhost:20110/online-agent-authorisations-frontend/agent-authorisation/request-authorisation/self-assessment/check-your-answers"
+    "http://localhost:20110/online-agent-authorisations-frontend/agent-authorisation/request-authorisation/corporation-tax/corporation-tax-reference"
 
-  def pageUrlNoVendor: String =
-    "http://localhost:20110/online-agent-authorisations-frontend/agent-authorisation/request-authorisation/self-assessment/check-your-answers"
+  def pageUrlNoVendor: String = pageUrl
 
   override def pageTitle: String =
-    "Check your answers before adding the request - Online Agent Authorisation - GOV.UK"
+    "What is your client’s Corporation Tax reference? - Online Agent Authorisation - GOV.UK"
 
-  def btnAddRequest(): Unit =
+  def enterCTReference(reference: String): Unit =
+    input(By.id("value"), reference)
+
+  def btnContinue(): Unit =
     click(By.cssSelector("button.govuk-button[type='submit']"))
 }

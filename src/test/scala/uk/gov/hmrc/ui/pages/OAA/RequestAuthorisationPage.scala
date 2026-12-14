@@ -14,28 +14,21 @@
  * limitations under the License.
  */
 
-package uk.gov.hmrc.ui.pages
+package uk.gov.hmrc.ui.pages.OAA
 
 import org.openqa.selenium.By
 import uk.gov.hmrc.ui.pages.BasePage
-import uk.gov.hmrc.ui.pages.RequestAuthorisationPage.click
 
-object IsNIKnownPage extends BasePage {
+object RequestAuthorisationPage extends BasePage {
 
   override def pageUrl: String =
-    "http://localhost:20110/online-agent-authorisations-frontend/agent-authorisation/request-authorisation/self-assessment/know-national-insurance-number"
+    "http://localhost:20110/online-agent-authorisations-frontend/agent-authorisation/request-authorisation"
 
   def pageUrlNoVendor: String =
-    "http://localhost:20110/online-agent-authorisations-frontend/agent-authorisation/request-authorisation/self-assessment/know-national-insurance-number"
+    "http://localhost:20110/online-agent-authorisations-frontend/agent-authorisation/request-authorisation"
 
   override def pageTitle: String =
-    "Do you know your client’s National Insurance number? - Online Agent Authorisation - GOV.UK"
-
-  def utrIsKnown(): Unit =
-    radioButton("input[name='value'][value='true']")
-
-  def utrNotKnown(): Unit =
-    radioButton("input[name='value'][value='false']")
+    "Request authorisation to act for a client - Online Agent Authorisation - GOV.UK"
 
   def btnContinue(): Unit =
     click(By.cssSelector("button.govuk-button[type='submit']"))

@@ -14,25 +14,26 @@
  * limitations under the License.
  */
 
-package uk.gov.hmrc.ui.pages
+package uk.gov.hmrc.ui.pages.CT
 
 import org.openqa.selenium.By
 import uk.gov.hmrc.ui.pages.BasePage
-import uk.gov.hmrc.ui.pages.RequestAuthorisationPage.click
 
-object UniqueTaxPayerReferencePage extends BasePage {
+object CompanyDetailsPage extends BasePage {
 
   override def pageUrl: String =
-    "http://localhost:20110/online-agent-authorisations-frontend/agent-authorisation/request-authorisation/self-assessment/unique-taxpayer-reference"
+    "http://localhost:20110/online-agent-authorisations-frontend/agent-authorisation/request-authorisation/corporation-tax/company-details"
 
-  def pageUrlNoVendor: String =
-    "http://localhost:20110/online-agent-authorisations-frontend/agent-authorisation/request-authorisation/self-assessment/unique-taxpayer-reference"
+  def pageUrlNoVendor: String = pageUrl
 
   override def pageTitle: String =
-    "What is your client’s Unique Taxpayer Reference (UTR)? - Online Agent Authorisation - GOV.UK"
+    "Which of these can you give us? - Online Agent Authorisation - GOV.UK"
 
-  def enterUTR(utr: String): Unit =
-    input(By.id("value"), utr)
+  def selectCRN(): Unit =
+    radioButton("input[name='value'][value='crn']")
+
+  def selectPostcode(): Unit =
+    radioButton("input[name='value'][value='postCode']")
 
   def btnContinue(): Unit =
     click(By.cssSelector("button.govuk-button[type='submit']"))

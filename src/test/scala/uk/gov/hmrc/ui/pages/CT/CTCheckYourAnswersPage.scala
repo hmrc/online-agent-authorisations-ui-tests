@@ -14,19 +14,21 @@
  * limitations under the License.
  */
 
-package uk.gov.hmrc.ui.pages
+package uk.gov.hmrc.ui.pages.CT
 
+import org.openqa.selenium.By
 import uk.gov.hmrc.ui.pages.BasePage
 
-object ChangeYourDetailsPage extends BasePage {
+object CTCheckYourAnswersPage extends BasePage {
 
   override def pageUrl: String =
-    "http://localhost:20110/online-agent-authorisations-frontend/agent-authorisation/change-details"
+    "http://localhost:20110/online-agent-authorisations-frontend/agent-authorisation/request-authorisation/corporation-tax/check-your-answers"
 
-  def pageUrlNoVendor: String =
-    "http://localhost:20110/online-agent-authorisations-frontend/agent-authorisation/change-details"
+  def pageUrlNoVendor: String = pageUrl
 
   override def pageTitle: String =
-    "TBC"
+    "Check your answers before adding the request - Online Agent Authorisation - GOV.UK"
 
+  def btnAddRequest(): Unit =
+    click(By.cssSelector("button.govuk-button[type='submit']"))
 }
