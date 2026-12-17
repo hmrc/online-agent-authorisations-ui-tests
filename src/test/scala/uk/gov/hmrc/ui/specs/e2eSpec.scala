@@ -56,6 +56,7 @@ class e2eSpec
       HomePage.verifyPageTitle(HomePage.pageTitle)
     }
   }
+   */
 
   Scenario(
     "Agent can request an authorisation for SA",
@@ -163,8 +164,6 @@ class e2eSpec
     UnsubmittedRequestsPage.verifyPageTitle(UnsubmittedRequestsPage.pageTitle)
   }
 
-
-
   Scenario(
     "Agent can request an authorisation for CT using Postcode",
     e2eJourney
@@ -213,7 +212,6 @@ class e2eSpec
     Then("the successfully unsubmitted request page is shown")
     UnsubmittedRequestsPage.verifyPageTitle(UnsubmittedRequestsPage.pageTitle)
   }
-   */
 
   Scenario(
     "Agent can request an authorisation for PAYE",
