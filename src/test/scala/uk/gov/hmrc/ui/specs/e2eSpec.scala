@@ -22,6 +22,8 @@ import org.scalatest.verbs.ShouldVerb
 import org.scalatest.{BeforeAndAfterAll, BeforeAndAfterEach, GivenWhenThen}
 import uk.gov.hmrc.ui.util.AgentService.SA
 import uk.gov.hmrc.ui.util.AgentService.CT
+import uk.gov.hmrc.ui.pages.PAYE._
+import uk.gov.hmrc.ui.util.AgentService.PAYE
 import uk.gov.hmrc.ui.pages.CT._
 import uk.gov.hmrc.selenium.webdriver.{Browser, ScreenshotOnFailure}
 import uk.gov.hmrc.ui.pages.*
@@ -54,7 +56,7 @@ class e2eSpec
       HomePage.verifyPageTitle(HomePage.pageTitle)
     }
   }
-   */
+
   Scenario(
     "Agent can request an authorisation for SA",
     e2eJourney
@@ -161,6 +163,8 @@ class e2eSpec
     UnsubmittedRequestsPage.verifyPageTitle(UnsubmittedRequestsPage.pageTitle)
   }
 
+
+
   Scenario(
     "Agent can request an authorisation for CT using Postcode",
     e2eJourney
@@ -209,7 +213,56 @@ class e2eSpec
     Then("the successfully unsubmitted request page is shown")
     UnsubmittedRequestsPage.verifyPageTitle(UnsubmittedRequestsPage.pageTitle)
   }
+   */
 
+  Scenario(
+    "Agent can request an authorisation for PAYE",
+    e2eJourney
+  ) {
+
+    Given("the user is logged in through the AuthWizard page")
+    AuthWizard.login(HASDIRECT, Agent, PAYE)
+
+    When("the Home Page is shown")
+    HomePage.verifyPageTitle(HomePage.pageTitle)
+    HomePage.clickLink(HomePage.requestAuthorisation)
+
+    And("the Request an authorisation page is shown and I click continue")
+    RequestAuthorisationPage.verifyPageTitle(RequestAuthorisationPage.pageTitle)
+    RequestAuthorisationPage.btnContinue()
+
+    And("the Select Service page is shown and select PAYE and I click continue")
+    SelectServicePage.verifyPageTitle(SelectServicePage.pageTitle)
+    SelectServicePage.selectPAYE()
+    SelectServicePage.btnContinue()
+
+    And("the employer PAYE reference page is shown and I enter the PAYE reference")
+    EmployerPAYEReferencePage.verifyPageTitle(EmployerPAYEReferencePage.pageTitle)
+    EmployerPAYEReferencePage.enterPAYEReference("123/AB45678")
+    EmployerPAYEReferencePage.btnContinue()
+
+    And("the Accounts Office reference page is shown and I enter the reference")
+    AccountsOfficeReferencePage.verifyPageTitle(AccountsOfficeReferencePage.pageTitle)
+    AccountsOfficeReferencePage.enterAccountsOfficeReference("123PA 0004 5678")
+    AccountsOfficeReferencePage.btnContinue()
+
+    And("the add your own reference page is shown and required then click continue")
+    PAYEAddOwnReferencePage.verifyPageTitle(PAYEAddOwnReferencePage.pageTitle)
+    PAYEAddOwnReferencePage.addOwnReference()
+    PAYEAddOwnReferencePage.btnContinue()
+
+    And("the your reference page is shown and I enter the reference")
+    PAYEYourReferencePage.verifyPageTitle(PAYEYourReferencePage.pageTitle)
+    PAYEYourReferencePage.addReference("1234567890")
+    PAYEYourReferencePage.btnContinue()
+
+    And("the check your answers page is shown and click Add Request")
+    PAYECheckYourAnswersPage.verifyPageTitle(PAYECheckYourAnswersPage.pageTitle)
+    PAYECheckYourAnswersPage.btnAddRequest()
+
+    Then("the successfully unsubmitted request page is shown")
+    UnsubmittedRequestsPage.verifyPageTitle(UnsubmittedRequestsPage.pageTitle)
+  }
   /*
   Scenario(
     "Agent can view unsubmitted requests",
