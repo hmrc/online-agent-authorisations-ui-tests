@@ -36,6 +36,9 @@ object SelectServicePage extends BasePage {
   def selectPAYE(): Unit =
     radioButton("input[name='value'][value='PAYE']")
 
+  def selectCIS(): Unit =
+    radioButton("input[name='value'][value='CIS']")
+
   def btnContinue(): Unit =
     click(By.cssSelector("button.govuk-button[type='submit']"))
 }
