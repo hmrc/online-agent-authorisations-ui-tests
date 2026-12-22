@@ -24,6 +24,8 @@ import uk.gov.hmrc.ui.util.AgentService.SA
 import uk.gov.hmrc.ui.util.AgentService.CT
 import uk.gov.hmrc.ui.pages.PAYE._
 import uk.gov.hmrc.ui.util.AgentService.PAYE
+import uk.gov.hmrc.ui.pages.CIS._
+import uk.gov.hmrc.ui.util.AgentService.CIS
 import uk.gov.hmrc.ui.pages.CT._
 import uk.gov.hmrc.selenium.webdriver.{Browser, ScreenshotOnFailure}
 import uk.gov.hmrc.ui.pages.*
@@ -257,6 +259,55 @@ class e2eSpec
     And("the check your answers page is shown and click Add Request")
     PAYECheckYourAnswersPage.verifyPageTitle(PAYECheckYourAnswersPage.pageTitle)
     PAYECheckYourAnswersPage.btnAddRequest()
+
+    Then("the successfully unsubmitted request page is shown")
+    UnsubmittedRequestsPage.verifyPageTitle(UnsubmittedRequestsPage.pageTitle)
+  }
+
+  Scenario(
+    "Agent can request an authorisation for CIS",
+    e2eJourney
+  ) {
+
+    Given("the user is logged in through the AuthWizard page")
+    AuthWizard.login(HASDIRECT, Agent, CIS)
+
+    When("the Home Page is shown")
+    HomePage.verifyPageTitle(HomePage.pageTitle)
+    HomePage.clickLink(HomePage.requestAuthorisation)
+
+    And("the Request an authorisation page is shown and I click continue")
+    RequestAuthorisationPage.verifyPageTitle(RequestAuthorisationPage.pageTitle)
+    RequestAuthorisationPage.btnContinue()
+
+    And("the Select Service page is shown and select CIS and I click continue")
+    SelectServicePage.verifyPageTitle(SelectServicePage.pageTitle)
+    SelectServicePage.selectCIS()
+    SelectServicePage.btnContinue()
+
+    And("the employer PAYE reference page is shown and I enter the PAYE reference")
+    CISEmployerPAYEReferencePage.verifyPageTitle(CISEmployerPAYEReferencePage.pageTitle)
+    CISEmployerPAYEReferencePage.enterPAYEReference("456/CD67890")
+    CISEmployerPAYEReferencePage.btnContinue()
+
+    And("the Accounts Office reference page is shown and I enter the reference")
+    CISAccountsOfficeReferencePage.verifyPageTitle(CISAccountsOfficeReferencePage.pageTitle)
+    CISAccountsOfficeReferencePage.enterAccountsOfficeReference("456PB 0065 4321")
+    CISAccountsOfficeReferencePage.btnContinue()
+
+    And("the add your own reference page is shown and required then click continue")
+    CISAddOwnReferencePage.verifyPageTitle(CISAddOwnReferencePage.pageTitle)
+    CISAddOwnReferencePage.addOwnReference()
+    CISAddOwnReferencePage.btnContinue()
+
+    And("the your reference page is shown and I enter the reference")
+    CISYourReferencePage.verifyPageTitle(CISYourReferencePage.pageTitle)
+    CISYourReferencePage.addReference("1234567890")
+    CISYourReferencePage.btnContinue()
+
+    And("the check your answers page is shown and click Add Request")
+    CISCheckYourAnswersPage.verifyPageTitle(CISCheckYourAnswersPage.pageTitle)
+    CISCheckYourAnswersPage.btnAddRequest()
 
     Then("the successfully unsubmitted request page is shown")
     UnsubmittedRequestsPage.verifyPageTitle(UnsubmittedRequestsPage.pageTitle)
