@@ -23,6 +23,7 @@ object AgentService {
   case object CT extends AgentService
   case object PAYE extends AgentService
   case object CIS extends AgentService
+  case object ERS extends AgentService
   case object VAT extends AgentService
 
   private val enrolments: Map[AgentService, (String, String)] = Map(
@@ -30,6 +31,7 @@ object AgentService {
     CT   -> ("IR-CT-AGENT", "CT0001"),
     PAYE -> ("IR-PAYE-AGENT", "PAYE0001"),
     CIS  -> ("IR-PAYE-AGENT", "PAYE0001"),
+    ERS  -> ("IR-PAYE-AGENT", "PAYE0001"),
     VAT  -> ("HMCE-VAT-AGNT", "VAT0001")
   )
 
